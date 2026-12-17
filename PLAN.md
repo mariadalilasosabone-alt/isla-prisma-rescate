@@ -11,6 +11,13 @@
 > Cielo, ingreso pasivo, evento Lluvia de cristales). La v0.2 aún NO está
 > probada en Studio: nada se une a `main` ni se publica en Roblox hasta que
 > Santiago la pruebe y la consola salga limpia.
+> Santiago abrió la v0.3 en Studio (2026-12-17) y dijo «esta horrible»: se ve
+> como bloques planos de colores. Tiene razón: el detalle v0.2/v0.3 fue
+> insuficiente. La v0.4 (rama `sistema-visual-v04`) es un rediseño visual
+> ultra detallado sin tocar la jugabilidad: islas orgánicas con materiales
+> reales, zonas con identidad, templo- altar, puentes con barandas, iluminación
+> cinematográfica, cristales-gema, centinelas con modelo propio y HUD bonito.
+> Sin unir a `main` ni publicar hasta que Santiago pruebe y apruebe.
 
 ## 1. Objetivo en una frase
 
@@ -77,8 +84,11 @@ UI ni scripts de Steal An Egg, Snipe For Animals, Anime Pixel Legends ni ningún
    issues de prueba/balance/sistemas, zonas Cueva y Cielo, ingreso pasivo,
    evento Lluvia de cristales, HUD y guardado compatibles. Sin unir a `main`
    ni publicar hasta la prueba en Studio de Santiago.
-8. Futuro: sonidos con licencia, cosméticos, icono y publicación de prueba.
-9. Publicación privada/de prueba → correcciones → público, con icono propio,
+8. v0.4 visual en rama `sistema-visual-v04`: rediseño completo del mapa y HUD
+   (meta < 1500 partes, luces moderadas) manteniendo intactas mecánicas,
+   economía, DataStore, evento e ingreso pasivo de la v0.3.
+9. Futuro: sonidos con licencia, cosméticos, icono y publicación de prueba.
+10. Publicación privada/de prueba → correcciones → público, con icono propio,
    descripción honesta y notas por versión (v0.1, v0.2...).
 
 ## 5. Cómo se prueba cada parte
