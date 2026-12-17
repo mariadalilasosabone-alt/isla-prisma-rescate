@@ -5,7 +5,7 @@
 > investigación (bucle cargar→entregar→mejorar de los juegos de simulación que
 > dominan), el prototipo ya existe y es viable de construir y balancear sin equipo.
 > v0.2 detallada construida en rama `sistema-detalle-v02` (git local; GitHub
-> privado pendiente de sesión). Siguiente: prueba en Studio por Santiago antes
+> público por decisión de Santiago (2026-12-17: «no lo hagas privado sino publico»)). Siguiente: prueba en Studio por Santiago antes
 > de unir a `main` o publicar.
 
 ## 1. Objetivo en una frase
@@ -55,7 +55,7 @@ UI ni scripts de Steal An Egg, Snipe For Animals, Anime Pixel Legends ni ningún
 3. ✅ **Aprobación de Santiago**: «elije tu el mejor» → Isla Prisma.
 4. ⏳ Prueba en Studio por Santiago (abrir, Play, consola, móvil, 2 jugadores).
 5. Git local listo (`main` = prototipo, rama `sistema-detalle-v02` = v0.2).
-   Repo GitHub privado `isla-prisma-rescate` pendiente de sesión; no se sube
+   Repo GitHub público creado: https://github.com/mariadalilasosabone-alt/isla-prisma-rescate (cuenta aprobada por Santiago, vacío al crear); no se sube
    nada todavía. Se une a `main` solo probado en Studio.
 6. ✅ Capas v0.2: mapa detallado, HUD, tutorial por objetivo, mochila,
    cristales raros, DataStore seguro. Futuro: ingreso pasivo, eventos, sonidos.
