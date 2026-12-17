@@ -158,3 +158,30 @@ AudioIds en cero). v0.7 añade encima, con generador propio
 - Se mantienen esencia y sistemas v0.6 (guardianes, economía, expediciones,
   eclipse, vida, DataStore, HUD, streaming). Rama `sistema-v07`, sin unir a
   `main` ni publicar hasta la prueba en Studio de Santiago.
+
+## Lobby v2 — corrección tras la captura de Santiago (2026-12-17)
+
+Santiago probó el lobby v1 en Studio y dijo: «oye que buen comienzo pero te
+falta vastnte». En su captura: isla circular, plaza de anillos, suelo
+gris-azulado plano y vacío, árboles como bolas verdes, cabañas de tablones
+desordenadas, follaje escaso y disperso, templo poco imponente y colores
+apagados. Tiene razón.
+
+Lobby v2 (rama `sistema-lobby-v2`, generador `tools/generar_lobby_v2.py`),
+solo el lobby, ultrarrealista estilo xd.rbxl con modelos propios:
+- Suelo vivo: hierba verde con variación de tonos y parches, caminos de
+  piedra/tierra desde spawn a templo/tiendas/cofres, playa de arena y agua
+  con espuma. Nada de disco gris plano.
+- Relieve real con función de altura: colinas, desniveles, acantilados con
+  rocas y plaza integrada al terreno.
+- Árboles con tronco, ramas y copas de muchas piezas en capas y tonos;
+  prohibido el árbol-bola. Follaje denso con rendimiento cuidado.
+- Cabañas ordenadas: tablones alineados con vigas, techo a dos aguas con
+  tejas por filas, ventanas cálidas, porche, chimenea con humo e interior.
+- Templo imponente: escalinata ancha, columnas, arco, Cristal Madre grande
+  con luz/partículas, estatuas de piedra y antorchas.
+- Props y vida: mercado, bancos, farolas, cercas, carteles, barriles,
+  cajas, carretas, zona de construcción y cofres visibles.
+- Luz cálida de atardecer. Se mantiene la jugabilidad: spawn, 5 cofres
+  validados por servidor y tutorial con carteles.
+Sin unir a `main` ni publicar hasta el veredicto visual de Santiago.

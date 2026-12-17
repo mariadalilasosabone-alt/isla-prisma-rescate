@@ -222,3 +222,15 @@ materiales, luz, niebla y detalle denso.
   tutorial y zona de construccion. Total 13966 items, 13550 partes,
   234 luces. Version interna subida a 7.
 - Falta prueba en Studio completa antes de unir a main o publicar.
+
+## Lobby v1 — crítica de Santiago: «buen comienzo pero te falta vastnte»
+
+Captura de Studio del lobby v1: suelo gris-azulado plano y vacío, plaza de
+anillos pegada sobre un disco, árboles como bolas verdes, cabañas de
+tablones desordenadas (rotaciones de techo incorrectas), follaje escaso y
+disperso, templo poco imponente y colores apagados por la atmósfera gris.
+
+Corrección en Lobby v2 (`tools/generar_lobby_v2.py`): terreno con función
+de altura y hierba verde variada, caminos trazados, árboles con ramas y
+copas por capas, cabañas alineadas con techo de tejas por filas, templo
+monumental con estatuas, props densos y luz cálida de atardecer.
