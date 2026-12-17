@@ -4,9 +4,13 @@
 > Muse eligió **Isla Prisma: Rescate de Cristales**: es el patrón más fuerte de la
 > investigación (bucle cargar→entregar→mejorar de los juegos de simulación que
 > dominan), el prototipo ya existe y es viable de construir y balancear sin equipo.
-> v0.2 detallada construida en rama `sistema-detalle-v02` (git local; GitHub
-> público por decisión de Santiago (2026-12-17: «no lo hagas privado sino publico»)). Siguiente: prueba en Studio por Santiago antes
-> de unir a `main` o publicar.
+> v0.2 detallada en rama `sistema-detalle-v02`, ya subida al GitHub público
+> https://github.com/mariadalilasosabone-alt/isla-prisma-rescate (público por
+> decisión de Santiago). Santiago dijo «haz lo que tienes que hacer»:
+> se sigue con la v0.3 en rama `sistema-v03` (Actions, issues, zonas Cueva y
+> Cielo, ingreso pasivo, evento Lluvia de cristales). La v0.2 aún NO está
+> probada en Studio: nada se une a `main` ni se publica en Roblox hasta que
+> Santiago la pruebe y la consola salga limpia.
 
 ## 1. Objetivo en una frase
 
@@ -27,26 +31,36 @@ UI ni scripts de Steal An Egg, Snipe For Animals, Anime Pixel Legends ni ningún
   v0.2: decoración propia por código (árboles, palmeras, rocas, arbustos,
   cristales decorativos, 14 antorchas con luz), iluminación cuidada y letreros
   de zona/precios. Generadores: `tools/generar_prototipo.py` y `tools/generar_v02.py`.
-  Futuro: 2 zonas más (Cueva, Cielo) solo si el prototipo divierte.
+  v0.3 (rama `sistema-v03`): dos zonas nuevas tras el Volcán, **Cueva** (cristal
+  150, centinela propio) y **Cielo** (cristal 300, centinela propio), con puentes
+  en escalón de 1 stud y decoración propia; generador `tools/generar_v03.py`.
 - **Personajes:** avatar normal del jugador; centinelas como partes con luz propia
   (sin assets de terceros). Futuro: centinelas con modelo propio simple.
 - **Mecánicas:** recoger cristal (1 a la vez), cargarlo con penalización de velocidad
   según peso, entregarlo en el altar, centinela que persigue al cargador de su zona
   y le quita el cristal si lo atrapa, lava que mata, rescate si caes al vacío.
   El servidor valida valores, costos, distancias y tiempos (debounce).
-- **Economía:** monedas por entrega (10/30/80), velocidad nivel 1-10 con costo
-  50×(nivel+1). v0.2: mochila capacidad 1→2 (250) →3 (600) y cristales raros
-  x5 (12% al reaparecer, dorados y marcados). Futuro: ingreso pasivo, cosméticos. Sin Robux
-  hasta que el juego esté probado y publicado con reglas claras.
+- **Economía:** monedas por entrega (10/30/80; v0.3 Cueva 150, Cielo 300),
+  velocidad nivel 1-10 con costo 50×(nivel+1). v0.2: mochila capacidad 1→2
+  (250) →3 (600) y cristales raros x5 (12% al reaparecer, dorados y marcados).
+  v0.3: **ingreso pasivo del altar** (monedas por minuto según entregas
+  totales, con tope, lo paga el servidor) y evento temporal **«Lluvia de
+  cristales»** (entregas x2 durante el evento, aviso en HUD). Futuro:
+  cosméticos. Sin Robux hasta que el juego esté probado y publicado con
+  reglas claras.
 - **UI:** v0.2 HUD propio en StarterGui (`HudCliente`): monedas, cristales
   cargados/valor, costos de velocidad y mochila, objetivo del tutorial;
-  anchos por escala para móvil. Solo muestra datos del servidor.
+  anchos por escala para móvil. v0.3: ingreso pasivo por minuto, aviso del
+  evento con cuenta atrás y objetivos hacia Cueva/Cielo. Solo muestra datos
+  del servidor.
 - **Sonidos:** ninguno todavía (sin licencias dudosas). Futuro: sonidos propios o
   con licencia clara registrada en `assets/`.
 - **Guardado:** v0.2 DataStore `IslaPrismaV1` con pcall y 3 reintentos: carga al
   entrar, guarda al salir, al cerrar y cada 120 s. Si falla o el lugar no está
-  publicado, la sesión sigue sin guardado y avisa en consola. Falta probarlo
-  saliendo y entrando en un lugar publicado.
+  publicado, la sesión sigue sin guardado y avisa en consola. v0.3 añade el
+  total ganado por ingreso pasivo con compatibilidad hacia atrás (registros
+  v0.2 sin ese campo cargan con 0). Falta probarlo saliendo y entrando en un
+  lugar publicado.
 
 ## 4. Orden de construcción
 
@@ -54,12 +68,17 @@ UI ni scripts de Steal An Egg, Snipe For Animals, Anime Pixel Legends ni ningún
 2. ✅ Prototipo jugable de la mecánica principal (`.rbxlx` + `.lua` en your_files).
 3. ✅ **Aprobación de Santiago**: «elije tu el mejor» → Isla Prisma.
 4. ⏳ Prueba en Studio por Santiago (abrir, Play, consola, móvil, 2 jugadores).
-5. Git local listo (`main` = prototipo, rama `sistema-detalle-v02` = v0.2).
-   Repo GitHub público creado: https://github.com/mariadalilasosabone-alt/isla-prisma-rescate (cuenta aprobada por Santiago, vacío al crear); no se sube
-   nada todavía. Se une a `main` solo probado en Studio.
+5. ✅ GitHub público con `main` (prototipo) y `sistema-detalle-v02` (v0.2)
+   subidas: https://github.com/mariadalilasosabone-alt/isla-prisma-rescate.
+   Se une a `main` solo probado en Studio.
 6. ✅ Capas v0.2: mapa detallado, HUD, tutorial por objetivo, mochila,
-   cristales raros, DataStore seguro. Futuro: ingreso pasivo, eventos, sonidos.
-7. Publicación privada/de prueba → correcciones → público, con icono propio,
+   cristales raros, DataStore seguro.
+7. v0.3 en rama `sistema-v03`: GitHub Actions (sintaxis Luau + generadores),
+   issues de prueba/balance/sistemas, zonas Cueva y Cielo, ingreso pasivo,
+   evento Lluvia de cristales, HUD y guardado compatibles. Sin unir a `main`
+   ni publicar hasta la prueba en Studio de Santiago.
+8. Futuro: sonidos con licencia, cosméticos, icono y publicación de prueba.
+9. Publicación privada/de prueba → correcciones → público, con icono propio,
    descripción honesta y notas por versión (v0.1, v0.2...).
 
 ## 5. Cómo se prueba cada parte
