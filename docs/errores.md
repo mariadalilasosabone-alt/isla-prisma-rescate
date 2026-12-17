@@ -234,3 +234,13 @@ Corrección en Lobby v2 (`tools/generar_lobby_v2.py`): terreno con función
 de altura y hierba verde variada, caminos trazados, árboles con ramas y
 copas por capas, cabañas alineadas con techo de tejas por filas, templo
 monumental con estatuas, props densos y luz cálida de atardecer.
+
+### Lobby v2 probado aquí
+- 7768 items, referents únicos, 7684 partes, 45 PointLight, 12 Fire,
+  8 ParticleEmitter y 4 Smoke. XML válido.
+- Luau compila: HerramientasServidor y LobbyAmbiente (cristal girando).
+- 5 cofres CofreV07_* y 6 carteles CartelV07_* con los nombres que espera
+  el servidor; spawn mirando al templo.
+- Vista previa cenital + lateral en your_files.
+- Falta el veredicto de Santiago en Studio: Play, F9 sin errores rojos,
+  rendimiento en su PC de 8 GB y que de verdad se vea al nivel de xd.rbxl.
