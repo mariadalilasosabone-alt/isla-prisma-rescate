@@ -338,3 +338,47 @@ Corrección v5 (rama `sistema-lobby-v5`, `tools/generar_lobby_v5.py`):
   Primer intento 35.426 items; rebalanceado a nivel de la v4.
 - Falta prueba de Santiago en Studio: sombras largas a ras de suelo,
   árboles sin bug, F9 sin errores rojos, rendimiento PC 8 GB/móvil.
+
+## Lobby v6 — «le falta mas detalles para puros cuadros sin sentido» (2026-12-17)
+
+Santiago probó la v5 con captura de la plaza: anillos planos, fuente
+como disco turquesa, templo lavado en blanco por exceso de brillo,
+bancos/mesas como tablas simples, rocas que parecían flotar, árboles
+todavía de cubos, cofres y farolas simples. Causa: detalle por
+cantidad, no por objeto; cada pieza era un bloque sin juntas, marco
+ni función visible, y la exposición/bloom lavaban la piedra clara.
+
+Corrección v6 (rama `sistema-lobby-v6`, `tools/generar_lobby_v6.py`):
+- Plaza: 245 adoquines por anillos con juntas y variación, gemas
+  incrustadas, moldura perimetral por bloques, mosaico de pétalos,
+  drenajes con rejilla y 90 hojas/pétalos caídos. Fuente de dos
+  niveles: 36 bloques tallados con relieve, espuma, 8 chorros en
+  arco con partículas y boquillas de latón, chorro central, gema
+  sobre pedestal y reflejo suave.
+- Templo sin lavado: Brightness 3.45→2.95, exposición 0.22→0.02,
+  Bloom 0.9→0.5 con umbral 1.08, glare menor, piedra más oscura con
+  hiladas/juntas, columnas con estrías, alfombra de piedra con
+  borde dorado, vitral con marco/arco/cristales de colores,
+  estatuas con rostro, corona de puntas, brazos articulados y
+  pedestal inscrito, antorchas con copa, llama y humo.
+- Muebles y mercado con función: bancos de listones con patas de
+  hierro/cojín/libro, mesas con mantel/jarra/frutas, puestos con
+  flecos, letrero legible, bandejas, frascos con tapa, rollos de
+  tela y balanza; farolas con jaula, anillos y halo; cofres con
+  bisagras, remaches, ojo de cerradura, asas e inscripción;
+  barriles con duelas/tapa, cajas con tapa/listones/asa, carretas
+  con ruedas de radios.
+- Rocas hundidas con hombro, musgo, piedritas al pie y sombra de
+  contacto (nada flotando); caminos con junta, hierba entre losas y
+  borde de piedras; árboles con hojas más pequeñas (×0.5) y densas
+  en racimos al final de ramas; cabañas con cortinas, macetas con
+  flores y letrero; vida: 14 mariposas, polen y pájaros en tejados.
+- Evidencia: 18.327 items, referents únicos, 18.184 partes
+  registradas (primer intento 21.751, rebalanceado), Ball = 0,
+  45 PointLight sin aumentar, 15.548 partes con CastShadow, XML
+  válido, Luau compila (AguaShader, HerramientasServidor,
+  LobbyAmbiente), 5 cofres y agua shader intactos (384 baldosas,
+  120 espumas, 110 cáusticas), streaming 320.
+- Falta prueba de Santiago en Studio: detalle a ras de suelo en
+  plaza/fuente/templo, F9 sin errores rojos, cofres, y rendimiento
+  en su PC de 8 GB/móvil (18,2k partes: vigilar).

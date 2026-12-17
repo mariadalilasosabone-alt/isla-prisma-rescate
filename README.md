@@ -11,7 +11,7 @@ Ver `PLAN.md` e `docs/investigacion.md`.
 ## Cómo probarlo
 
 1. En Roblox Studio: **Archivo > Abrir desde archivo** y elige
-   `Isla-Prisma-Lobby.rbxlx` para ver el lobby, o `Isla-Prisma-v0.7.rbxlx` para el mundo completo (en Descargas o donde lo guardes).
+   `Isla-Prisma-Lobby-v6.rbxlx` para ver el lobby (ultradetalle v6), o `Isla-Prisma-v0.7.rbxlx` para el mundo completo (en Descargas o donde lo guardes).
 2. Pulsa **Play**. Apareces en la isla base.
 3. Cruza el puente a la **Playa**, toca un cristal para cargarlo y llévalo al
    **altar** (letrero "ENTREGA CRISTALES") para ganar monedas.
