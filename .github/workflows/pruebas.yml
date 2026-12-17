@@ -1,0 +1,55 @@
+name: Pruebas
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  luau-y-generadores:
+    name: Sintaxis Luau y generadores
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Descargar Luau oficial (luau-lang)
+        run: |
+          curl -fsSL -o /tmp/luau.zip \
+            https://github.com/luau-lang/luau/releases/download/0.750/luau-ubuntu.zip
+          mkdir -p /tmp/luau
+          unzip -q /tmp/luau.zip -d /tmp/luau
+          chmod +x /tmp/luau/luau-compile
+          /tmp/luau/luau-compile --help | head -3
+
+      - name: Revisar sintaxis Luau de src/
+        run: |
+          set -e
+          encontrados=0
+          while IFS= read -r -d '' archivo; do
+            echo "Compilando $archivo"
+            /tmp/luau/luau-compile "$archivo" > /dev/null
+            encontrados=$((encontrados + 1))
+          done < <(find src -name '*.lua' -print0)
+          echo "Archivos Luau revisados: $encontrados"
+          test "$encontrados" -gt 0
+
+      - name: Validar generadores Python y XML de .rbxlx del repo
+        run: |
+          python3 -m py_compile tools/*.py
+          python3 - <<'PY'
+          import glob
+          import xml.etree.ElementTree as ET
+
+          archivos = glob.glob("**/*.rbxlx", recursive=True)
+          for ruta in archivos:
+              raiz = ET.parse(ruta).getroot()
+              items = raiz.findall(".//Item")
+              refs = [i.get("referent") for i in items]
+              assert len(refs) == len(set(refs)), f"referents repetidos en {ruta}"
+              print(f"{ruta}: XML valido, {len(items)} items")
+          if not archivos:
+              print("Sin .rbxlx en el repo (van en your_files): generadores validados")
+          PY
