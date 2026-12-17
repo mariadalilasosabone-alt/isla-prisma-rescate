@@ -1,15 +1,17 @@
-# Isla Prisma: Rescate de Cristales v0.3
+# Isla Prisma: Rescate de Cristales v0.4
 
 Idea aprobada por Santiago («elije tu el mejor» y «haz lo que tienes que
-hacer»). v0.3 en rama `sistema-v03` sobre la v0.2; falta su prueba en
-Studio antes de unir a `main` o publicar. Repo público:
+hacer»). Santiago abrió la v0.3 en Studio y dijo «esta horrible»: bloques
+planos de colores. La v0.4 (rama `sistema-visual-v04`) rehace todo lo visual
+y amplía el mundo con actividades, sin tocar la jugabilidad v0.3. Falta su
+prueba en Studio antes de unir a `main` o publicar. Repo público:
 https://github.com/mariadalilasosabone-alt/isla-prisma-rescate
 Ver `PLAN.md` e `docs/investigacion.md`.
 
 ## Cómo probarlo
 
 1. En Roblox Studio: **Archivo > Abrir desde archivo** y elige
-   `Isla-Prisma-v0.3.rbxlx` (en Descargas o donde lo guardes).
+   `Isla-Prisma-v0.4.rbxlx` (en Descargas o donde lo guardes).
 2. Pulsa **Play**. Apareces en la isla base.
 3. Cruza el puente a la **Playa**, toca un cristal para cargarlo y llévalo al
    **altar** (letrero "ENTREGA CRISTALES") para ganar monedas.
@@ -21,10 +23,16 @@ Ver `PLAN.md` e `docs/investigacion.md`.
 7. Espera la **Lluvia de cristales** (primera a los 90 s): entregar durante
    el evento paga el doble. El altar también paga ingreso pasivo por minuto
    según tus entregas (se ve en el HUD).
-8. Revisa la consola con **F9**: no debería salir ningún error rojo.
+8. **Actividades del mundo gigante:** Puerto de Pesca al sur de la Playa
+   (pisa el pad, espera el aviso y pisa otra vez), Isla de la Carrera al
+   norte del Bosque (8 anillos en orden contra el reloj), Mirador y Tobogán
+   al sur del Bosque, Campo de Tiro de Luz al norte del Volcán (clic en las
+   dianas), cofres escondidos, trampolines y **misión diaria** en el HUD
+   (reclama 150 en el pad verde de la base).
+9. Revisa la consola con **F9**: no debería salir ningún error rojo.
 
 Si prefieres partir de un lugar vacío: crea un Script en ServerScriptService,
-pega el contenido de `Isla-Prisma-v0.3.lua` y pulsa Play (el script crea
+pega el contenido de `Isla-Prisma-v0.4.lua` y pulsa Play (el script crea
 el mapa solo).
 
 ## Estructura
@@ -37,7 +45,7 @@ el mapa solo).
   `StarterGui/HudCliente.client.lua`; el prototipo queda como referencia).
 - `skills/` — skills propias: construir-mapa, probar-en-studio, balancear-economia.
 - `assets/` — solo assets propios o con licencia registrada.
-- `tools/generar_prototipo.py` / `generar_v02.py` / `generar_v03.py` — regeneran
+- `tools/generar_prototipo.py` / `generar_v02.py` / `generar_v03.py` / `generar_v04.py` — regeneran
   el `.rbxlx` y el `.lua` de cada versión desde la misma lista de partes.
 - `.github/workflows/pruebas.yml` — Actions: sintaxis Luau y generadores.
 

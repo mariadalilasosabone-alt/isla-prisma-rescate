@@ -137,3 +137,53 @@ Si algo falla, anotar aquí el error exacto de la consola y en qué paso pasó.
 5. Lluvia de cristales a los 90 s: aviso con cuenta atrás y entrega x2.
 6. HUD en móvil sin solapes; 2 jugadores con datos separados; salir/entrar
    con el lugar publicado para el guardado.
+
+## v0.4 visual y mundo gigante (2026-12-17)
+
+### Fallo reconocido
+- Santiago abrió `Isla-Prisma-v0.3.rbxlx` en Studio, mandó captura y dijo
+  «esta horrible». Correcto: plataformas rectangulares SmoothPlastic,
+  cristales como bolas y decoración mínima. El «detalle» v0.2/v0.3 no era
+  detalle visual real.
+
+### Qué cambió
+- Islas orgánicas en capas (superficie, borde, cono de roca, espuma) con
+  materiales reales: Grass, Sand, Rock, Slate, Basalt, WoodPlanks,
+  Cobblestone, Marble, Neon, Glass, Fabric.
+- Zonas con identidad: palmeras curvas y sombrillas, bosque con hongos y
+  niebla, volcán con cráter/ríos de lava/ceniza, cueva con arco de rocas y
+  estalactitas, cielo flotante con nubes y arco.
+- Altar-templo (escalinata, columnas, arco, techo, cristal gigante que
+  flota y gira), puestos con toldo a rayas, puentes de tablones con
+  barandas y cuerdas, caminos de piedra, farolas y antorchas con fuego.
+- Iluminación cinematográfica en el .rbxlx y por código: Atmosphere, Bloom,
+  SunRays, ColorCorrection, DepthOfField, Sky, hora dorada y sombras.
+- Cristales-gema de cuñas con luz y partículas; centinelas con ojos
+  brillantes, anillo y corona soldados al cuerpo.
+- HUD con degradados UIGradient, bordes UIStroke e iconos.
+- Mundo mucho más grande: 4 islas laterales conectadas (Puerto de Pesca,
+  Isla de la Carrera, Mirador/Tobogán, Campo de Tiro) y actividades con
+  recompensa validada por el servidor: carrera de 8 anillos con cronómetro,
+  pesca de cristales con ventana de tiempo, tiro al blanco con clic y
+  enfriamiento, 8+ cofres escondidos una vez por sesión, trampolines y
+  misión diaria guardada en DataStore (compatible con registros v0.3).
+- Jugabilidad v0.3 intacta: mismas posiciones de cristales/centinelas/pads/
+  altar/lava, economía, ingreso pasivo, evento y guardado.
+
+### Probado aquí
+- 1311 partes (< 1500), 71 PointLight, 86 emisores de partículas con rate bajo.
+- XML válido, referents únicos; Luau compila servidor y HUD; scripts del
+  .rbxlx idénticos a .lua y src/; HUD incrustado idéntico.
+- Vista previa renderizada con PIL (lateral + cenital) en your_files.
+- Corregido en el camino: la cueva se veía como bloque negro gigante y el
+  cono del volcán tapaba la zona; reducidos y alejados. Luces recortadas
+  de 89 a 71 quitando luz a gemas decorativas menores.
+
+### Solo puede probar Santiago en Studio (v0.4)
+1. Abrir `Isla-Prisma-v0.4.rbxlx`, Play, F9 sin errores rojos y rendimiento
+   aceptable en su PC de 8 GB y en móvil.
+2. Que se vea bonito de verdad: templo, zonas, puentes, hora dorada.
+3. Actividades: carrera completa, pesca atrapada y perdida, clic en dianas,
+   cofres, trampolines, tobogán y misión diaria reclamada.
+4. Jugabilidad anterior intacta: cristales, centinelas, pads, evento,
+   ingreso pasivo y guardado saliendo/entando publicado.
