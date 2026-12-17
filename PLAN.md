@@ -200,3 +200,26 @@ olas «como shader de Minecraft». Rama `sistema-lobby-v3`, generador
   orilla animada y cáusticas sobre la arena sumergida.
 - Rendimiento cuidado: 15.662 items, 45 luces, streaming 320; falta
   veredicto y prueba de rendimiento de Santiago en Studio.
+
+## Lobby v4 — hojas-tarjeta sin círculos y brillo dorado (2026-12-17)
+
+Santiago mandó 8 imágenes de referencia (bosque realista, árbol de hojas
+densas, hierba con briznas, luz dorada) y dijo: «haz que se vea como el
+brillo de la imagen haci y que los arboles no tenga absolutamente nada
+de circulos». Rama `sistema-lobby-v4`, generador
+`tools/generar_lobby_v4.py`, modelos propios:
+- Cero esferas en todo el lobby (verificado por código: Ball = 0).
+  Copas de tarjetas de hojas finas rotadas en muchos ángulos, con
+  transparencia suave, silueta irregular y huecos de luz; pinos con
+  agujas-tarjeta por niveles, sauce con tarjetas verticales, palmera
+  con foliolos, helechos arqueados, hierba alta con briznas y flores
+  de pétalos cruzados.
+- Brillo como las referencias: Lighting Future, ClockTime 17.35,
+  Bloom y SunRays más fuertes, Atmosphere con niebla cálida y glare,
+  ColorCorrection saturada con tinte cálido, niebla dorada entre
+  árboles y sombras suaves.
+- Se mantiene: terreno, cabañas, templo, mercado, agua shader con
+  olas, 5 cofres, spawn y tutorial. 15.435 items / 15.341 partes
+  (menos que la v3), 45 luces, streaming 320.
+- Falta veredicto de Santiago en Studio y rendimiento en su PC/móvil.
+  Sin unir a `main` ni publicar.

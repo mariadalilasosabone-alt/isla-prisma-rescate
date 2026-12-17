@@ -276,3 +276,33 @@ más lejos que la referencia con modelos propios:
   (HerramientasServidor, LobbyAmbiente, AguaShader).
 - Falta prueba de Santiago en Studio: veredicto de árboles y agua,
   F9 sin errores rojos y rendimiento real en su PC/móvil.
+
+## Lobby v4 — «que los arboles no tenga absolutamente nada de circulos» (2026-12-17)
+
+Crítica de Santiago con 8 imágenes de referencia: las copas v3 se veían
+como racimos de círculos/esferas y faltaba el brillo cálido de bosque
+realista con luz dorada. Causa: la copa v3 usaba piezas Ball.
+
+Corrección v4 (rama `sistema-lobby-v4`, `tools/generar_lobby_v4.py`):
+- Hojas-tarjeta: planos finos alargados rotados en yaw/pitch/roll,
+  tonos por luz (oscuro dentro, claro al sol), transparencia 0.04-0.16,
+  silueta irregular y huecos de luz. Aplica a roble, arce, frutal,
+  arbustos, agujas de pino, sauce (verticales) y foliolos de helecho.
+- También sin esferas: musgo/nudos como parches planos, fruta/coco/gemas
+  como bloques angulares, piñas cilíndricas, rocas angulares, flores de
+  pétalos cruzados con tallo, espuma y cáusticas alargadas.
+- Hierba alta con briznas finas inclinadas y helechos con frondas
+  arqueadas por segmentos, como las referencias.
+- Brillo: Technology Future (token 3), Brightness 3.15, ClockTime
+  17.35, ExposureCompensation 0.18, Bloom 0.9/38/0.92, SunRays
+  0.17/0.72, Atmosphere densidad 0.24 glare 1.35 haze 2.1 cálida,
+  ColorCorrection saturación 0.34 contraste 0.14 tinte cálido,
+  FogStart 280 / FogEnd 1150 dorado, ShadowSoftness 0.5.
+- Evidencia: 15.435 items, referents únicos, 15.341 partes, **Ball = 0
+  en todo el archivo** (follaje incluido), 45 PointLight, XML válido,
+  Luau compila (AguaShader, HerramientasServidor, LobbyAmbiente),
+  5 cofres y 384 baldosas de agua intactos. Primer intento 22.541
+  partes; rebalanceado a menos que la v3 (15.499).
+- Vista previa sin elipses: tarjetas como rombos y resplandor cálido.
+- Falta prueba de Santiago en Studio: árboles sin círculos a ras de
+  suelo, brillo dorado, F9 sin errores rojos y rendimiento PC 8 GB.
