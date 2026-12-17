@@ -244,3 +244,35 @@ monumental con estatuas, props densos y luz cálida de atardecer.
 - Vista previa cenital + lateral en your_files.
 - Falta el veredicto de Santiago en Studio: Play, F9 sin errores rojos,
   rendimiento en su PC de 8 GB y que de verdad se vea al nivel de xd.rbxl.
+
+## Lobby v3 — árboles ultrarrealistas y agua con olas (2026-12-17)
+
+Santiago aprobó el Lobby v2 («si») y pidió: «ahora solo falta que los
+arboles deben estar ultra realistas» y «el agua debe estar con olas como
+sheider de minecraft».
+
+Follaje de xd.rbxl inspeccionado con Lune (solo lectura): 36 pinos, 26
+arces y 7 arbustos, todo Block con material Grass/Wood y paleta apagada
+de 3 colores; técnicas aprendidas, assets/scripts no copiados. La v3 va
+más lejos que la referencia con modelos propios:
+
+- Árboles por especie (roble, pino, arce otoñal, palmera, sauce, frutal,
+  joven) con tronco ahusado curvo e inclinación única, raíces, nudos,
+  musgo, ramas que se bifurcan en 2 niveles y copa por racimos de muchas
+  piezas pequeñas (oscuro dentro, claro donde da el sol, huecos de luz).
+  Variación procedural por árbol, enredaderas, fruta, hojas cayendo con
+  partículas de rate bajo, árboles caídos con hongos y tocones con
+  anillos de edad.
+- Agua tipo shader: 384 baldosas de superficie Glass con color por
+  profundidad (turquesa en la orilla a azul profundo), animadas en el
+  cliente por `AguaShader.client.lua` con senos en 3 capas e inclinación
+  (sin costo de red); 120 espumas de orilla que avanzan y retroceden;
+  110 cáusticas Neon translúcidas que brillan sobre la arena sumergida.
+  Espuma y cáusticas se actualizan cada 2 cuadros para ahorrar.
+- Rendimiento: primer intento 31.616 items (demasiado para PC de 8 GB);
+  rebalanceado a 15.662 items / 15.499 partes con piezas de copa más
+  grandes y menos árboles (46), luces sin aumentar (45 PointLight) y
+  StreamingTargetRadius 320. XML válido, referents únicos, Luau compila
+  (HerramientasServidor, LobbyAmbiente, AguaShader).
+- Falta prueba de Santiago en Studio: veredicto de árboles y agua,
+  F9 sin errores rojos y rendimiento real en su PC/móvil.

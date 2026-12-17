@@ -185,3 +185,18 @@ solo el lobby, ultrarrealista estilo xd.rbxl con modelos propios:
 - Luz cálida de atardecer. Se mantiene la jugabilidad: spawn, 5 cofres
   validados por servidor y tutorial con carteles.
 Sin unir a `main` ni publicar hasta el veredicto visual de Santiago.
+
+## Lobby v3 — árboles ultrarrealistas y agua con olas (2026-12-17)
+
+Santiago aprobó el Lobby v2 y pidió árboles ultrarrealistas y agua con
+olas «como shader de Minecraft». Rama `sistema-lobby-v3`, generador
+`tools/generar_lobby_v3.py`, modelos propios:
+- Especies: roble, pino, arce otoñal, palmera, sauce, frutal y joven,
+  con tronco curvo único, raíces, musgo, ramas bifurcadas y copa por
+  racimos con luz/sombra y huecos; caídos, tocones con anillos y hojas
+  cayendo con partículas suaves.
+- Agua shader en el cliente (`AguaShader.client.lua`): superficie por
+  baldosas con olas de senos en capas, color por profundidad, espuma de
+  orilla animada y cáusticas sobre la arena sumergida.
+- Rendimiento cuidado: 15.662 items, 45 luces, streaming 320; falta
+  veredicto y prueba de rendimiento de Santiago en Studio.
