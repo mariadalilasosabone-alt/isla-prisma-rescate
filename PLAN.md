@@ -223,3 +223,38 @@ de circulos». Rama `sistema-lobby-v4`, generador
   (menos que la v3), 45 luces, streaming 320.
 - Falta veredicto de Santiago en Studio y rendimiento en su PC/móvil.
   Sin unir a `main` ni publicar.
+
+## Lobby v6 — ultradetalle con propósito (2026-12-17)
+
+Santiago probó el Lobby v5 con captura de la plaza y dijo: «le falta
+mas detalles para puros cuadros sin sentido». En la captura: plaza de
+anillos planos, fuente como disco turquesa, templo lavado en blanco
+por exceso de brillo, bancos/mesas como tablas simples, rocas sueltas
+que parecen flotar, árboles todavía de cubos, cofres y farolas simples.
+
+Lobby v6 (rama `sistema-lobby-v6`, generador `tools/generar_lobby_v6.py`
+desde el v5), pasada de detalle donde cada pieza tiene función:
+- Plaza de adoquines con juntas y variación, anillos con mosaico y
+  gemas incrustadas, bordes/escalones con moldura, drenajes y hojas
+  caídas; fuente de dos niveles con borde tallado, chorros en arco con
+  partículas, espuma y gema sobre pedestal.
+- Templo sin lavado: menos exposición/bloom, piedra con juntas y
+  tonos, columnas con estrías y capiteles, estatuas con forma,
+  escalinata con alfombra de piedra, antorchas con llama y humo,
+  vitral con marco completo.
+- Bancos, mesas y puestos con listones, patas, respaldo, mercancía
+  (frutas, cristales, frascos, telas), toldos con flecos y postes;
+  farolas trabajadas con halo; cofres con tapa, bisagras, cerradura,
+  gema y pedestal con inscripción.
+- Rocas apoyadas con musgo y sombra de contacto; caminos con borde
+  de piedras e hierba entre juntas; árboles con hojas más pequeñas y
+  densas en racimos al final de ramas, corteza por segmentos, raíces
+  y enredaderas, sin leerse como cubos.
+- Cabañas/mercado: ventanas con marco y cortinas, macetas con
+  flores, letreros legibles, barriles con aros, cajas con tapa,
+  carretas con ruedas de radios; vida: mariposas/polen, pájaros en
+  tejados, hojas cayendo y humo de chimeneas.
+- Se mantiene: Ball = 0, árboles sin círculos, sombras marcadas,
+  brillo cálido sin lavar, agua shader, 5 cofres, streaming y
+  rendimiento para PC 8 GB/móvil. Sin unir a `main` ni publicar
+  hasta el veredicto de Santiago en Studio.
