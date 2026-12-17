@@ -91,3 +91,49 @@ Si algo falla, anotar aquí el error exacto de la consola y en qué paso pasó.
    salir y entrar: monedas/entregas/velocidad/mochila se mantienen.
 7. Móvil: HUD legible sin tapar controles y rendimiento fluido.
 8. Dos jugadores (Team Test): datos, carga y HUD separados por jugador.
+
+## v0.3 (2026-12-17, rama sistema-v03)
+
+### Probado aquí (sin Studio)
+
+- ✅ XML válido: 138 items, referents únicos; 15 cristales jugables
+  (3 por zona: Playa, Bosque, Volcán, Cueva, Cielo) y 4 centinelas.
+- ✅ Script servidor del `.rbxlx` idéntico a `Isla-Prisma-v0.3.lua` y a
+  `src/ServerScriptService/IslaPrismaServidor.server.lua`; HUD idéntico a
+  `src/StarterGui/HudCliente.client.lua` y embebido en el servidor.
+- ✅ Luau compila servidor y HUD con luau-compile oficial.
+- ✅ Geometría: cadena Base→Playa→Bosque→Volcán→Cueva→Cielo sin huecos,
+  escalones de 1 stud entre plataformas; océano alargado bajo el mapa nuevo.
+- ✅ Balance calculado: cargando 1 cristal, Cueva se escapa con velocidad
+  nivel 3+ (16 contra centinela 12) y Cielo con nivel 5+ (18 contra 12.5);
+  sin mejoras te atrapan, que es la puerta de progresión buscada.
+- ✅ Ingreso pasivo: 1/min por cada 5 entregas, tope 30/min, solo lo paga el
+  servidor; evento Lluvia x2 lo decide el servidor al entregar.
+- ✅ Guardado compatible: `ingresoTotal` nuevo con defecto 0 si el registro
+  es de la v0.2; sigue sin guardar si la carga falló.
+
+### Encontrado y corregido en v0.3
+
+- El aviso del evento en el HUD se solapaba con la caja de mejoras en
+  pantallas estrechas; reducido y movido a la franja central.
+- El océano del prototipo terminaba antes de las zonas nuevas; alargado.
+
+### Pendiente externo
+
+- GitHub Actions: el workflow `.github/workflows/pruebas.yml` está escrito y
+  probado en local, pero el token de gh no tiene permiso `workflow` y GitHub
+  rechazó subirlo. Falta que Santiago autorice ese permiso
+  (`gh auth refresh -h github.com -s workflow`) para subirlo y verlo correr.
+- Issues #1-#6 creados en GitHub; ninguno se cierra sin prueba en Studio.
+
+### Solo puede probar Santiago en Studio (v0.3)
+
+1. Abrir `Isla-Prisma-v0.3.rbxlx`, Play, F9 sin errores rojos.
+2. Caminar hasta Cueva y Cielo sin caer; recoger/entregar 150 y 300.
+3. Centinelas de Cueva/Cielo persiguen y quitan la carga; con velocidad
+   nivel 3+/5+ se les escapa.
+4. Ingreso pasivo: tras 5+ entregas, esperar 1 minuto y ver el pago y el
+   «Altar: +N/min» del HUD.
+5. Lluvia de cristales a los 90 s: aviso con cuenta atrás y entrega x2.
+6. HUD en móvil sin solapes; 2 jugadores con datos separados; salir/entrar
+   con el lugar publicado para el guardado.
