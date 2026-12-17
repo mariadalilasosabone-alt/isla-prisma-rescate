@@ -134,3 +134,27 @@ Se construye por fases para no romper rendimiento ni entregar sin probar:
   equipos), clima dinámico, ciclo día/noche y eventos semanales.
 - **Fase v1.0:** publicación de prueba, métricas y balance con datos reales.
   Nada se une a `main` ni se publica sin la prueba en Studio de Santiago.
+
+## v0.7 — Fusión v0.6 + lección de Santiago (2026-12-17)
+
+Santiago subió `xd.rbxl` y dijo «mira haci debes hacerlo»: terreno con
+relieve, follaje denso, cabañas/construcciones detalladas, carteles claros y
+cofres de herramientas jugables. Licencia de ese archivo no clara: se aprende
+el estilo, NO se copian assets, modelos ni scripts; todo se construye propio.
+
+Base: la v0.6 hecha con el megaprompt ULTRA (mundo ~4956x4856 studs, 10
+islas + templo, 11101 partes, StreamingEnabled, 10 scripts que compilan,
+AudioIds en cero). v0.7 añade encima, con generador propio
+`tools/generar_v07.py`:
+- Relieve por isla con capas orgánicas de partes/wedges (colinas,
+  acantilados, playas suaves). Limitación: el Terrain voxel no se genera de
+  forma fiable en un .rbxlx por código; se simula con mallas en capas.
+- Follaje denso propio por bioma, construcciones estilo cabaña propias
+  (casas de rescatistas, faro, muelles, zona de construcción/tutorial) y
+  carteles con texto claro.
+- Cofres de herramientas propios con servidor validando: linterna, bobina
+  de velocidad, capa de invisibilidad temporal, teletransporte corto y
+  luciérnagas que iluminan.
+- Se mantienen esencia y sistemas v0.6 (guardianes, economía, expediciones,
+  eclipse, vida, DataStore, HUD, streaming). Rama `sistema-v07`, sin unir a
+  `main` ni publicar hasta la prueba en Studio de Santiago.
