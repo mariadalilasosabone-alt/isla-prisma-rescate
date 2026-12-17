@@ -1,4 +1,4 @@
--- Isla Prisma v0.3: HUD del jugador (LocalScript en StarterGui).
+-- Isla Prisma v0.4: HUD del jugador (degradados y bordes) (LocalScript en StarterGui).
 -- Solo muestra datos: monedas y entregas de leaderstats, y atributos que
 -- pone el servidor (carga, capacidad, costos, objetivo). No decide nada.
 
@@ -25,8 +25,21 @@ local function etiqueta(nombre, posicion, tamano, texto, fondo)
 	marco.TextScaled = true
 	marco.Text = texto
 	local esquina = Instance.new("UICorner")
-	esquina.CornerRadius = UDim.new(0, 12)
+	esquina.CornerRadius = UDim.new(0, 14)
 	esquina.Parent = marco
+	local degradado = Instance.new("UIGradient")
+	degradado.Color = ColorSequence.new(
+		Color3.new(math.min(1, fondo.R * 1.45 + 0.08),
+			math.min(1, fondo.G * 1.45 + 0.08),
+			math.min(1, fondo.B * 1.45 + 0.08)),
+		Color3.new(fondo.R * 0.55, fondo.G * 0.55, fondo.B * 0.55))
+	degradado.Rotation = 90
+	degradado.Parent = marco
+	local borde = Instance.new("UIStroke")
+	borde.Color = Color3.fromRGB(255, 255, 255)
+	borde.Transparency = 0.55
+	borde.Thickness = 1.6
+	borde.Parent = marco
 	local limite = Instance.new("UITextSizeConstraint")
 	limite.MaxTextSize = 26
 	limite.MinTextSize = 13
@@ -46,35 +59,38 @@ local ingreso = etiqueta("Ingreso", UDim2.new(0, 12, 0, 132), UDim2.new(0.3, -16
 local evento = etiqueta("Evento", UDim2.new(0.31, 0, 0, 12), UDim2.new(0.29, 0, 0, 52),
 	"", Color3.fromRGB(150, 40, 130))
 evento.Visible = false
+local mision = etiqueta("Mision", UDim2.new(0.05, 0, 1, -138), UDim2.new(0.9, 0, 0, 52),
+	"Mision diaria", Color3.fromRGB(24, 96, 52))
 local objetivo = etiqueta("Objetivo", UDim2.new(0.05, 0, 1, -76), UDim2.new(0.9, 0, 0, 58),
 	"Objetivo: recoge un cristal", Color3.fromRGB(20, 20, 40))
 
 local stats = jugador:WaitForChild("leaderstats")
 local function actualizar()
-	monedas.Text = "Monedas: " .. stats.Monedas.Value
+	monedas.Text = "\240\159\170\153 Monedas: " .. stats.Monedas.Value
 	local cantidad = jugador:GetAttribute("CargaCantidad") or 0
 	local capacidad = jugador:GetAttribute("Capacidad") or 1
 	local valor = jugador:GetAttribute("CargaValor") or 0
 	if cantidad > 0 then
-		carga.Text = "Cristales: " .. cantidad .. "/" .. capacidad .. " (+" .. valor .. ")"
+		carga.Text = "\240\159\146\142 Cristales: " .. cantidad .. "/" .. capacidad .. " (+" .. valor .. ")"
 	else
-		carga.Text = "Cristales: 0/" .. capacidad
+		carga.Text = "\240\159\146\142 Cristales: 0/" .. capacidad
 	end
 	local costoVel = jugador:GetAttribute("CostoVelocidad") or 0
 	local costoMoc = jugador:GetAttribute("CostoMochila") or 0
-	local textoVel = costoVel > 0 and ("Velocidad: " .. costoVel) or "Velocidad: MAX"
-	local textoMoc = costoMoc > 0 and ("Mochila: " .. costoMoc) or "Mochila: MAX"
+	local textoVel = costoVel > 0 and ("\226\154\161 Velocidad: " .. costoVel) or "\226\154\161 Velocidad: MAX"
+	local textoMoc = costoMoc > 0 and ("\240\159\142\146 Mochila: " .. costoMoc) or "\240\159\142\146 Mochila: MAX"
 	mejoras.Text = textoVel .. "  |  " .. textoMoc
-	ingreso.Text = "Altar: +" .. (jugador:GetAttribute("IngresoPasivo") or 0) .. "/min"
+	ingreso.Text = "\240\159\143\155 Altar: +" .. (jugador:GetAttribute("IngresoPasivo") or 0) .. "/min"
 	local textoEvento = jugador:GetAttribute("Evento") or ""
-	evento.Text = textoEvento
+	evento.Text = textoEvento ~= "" and ("\240\159\140\167 " .. textoEvento) or ""
 	evento.Visible = textoEvento ~= ""
-	objetivo.Text = jugador:GetAttribute("Objetivo") or "Objetivo: recoge un cristal"
+	mision.Text = "\240\159\147\133 " .. (jugador:GetAttribute("Mision") or "Mision diaria")
+	objetivo.Text = "\240\159\142\175 " .. (jugador:GetAttribute("Objetivo") or "Objetivo: recoge un cristal")
 end
 
 stats.Monedas.Changed:Connect(actualizar)
 for _, atributo in ipairs({ "CargaCantidad", "CargaValor", "Capacidad",
-	"CostoVelocidad", "CostoMochila", "Objetivo", "IngresoPasivo", "Evento" }) do
+	"CostoVelocidad", "CostoMochila", "Objetivo", "IngresoPasivo", "Evento", "Mision" }) do
 	jugador:GetAttributeChangedSignal(atributo):Connect(actualizar)
 end
 actualizar()
