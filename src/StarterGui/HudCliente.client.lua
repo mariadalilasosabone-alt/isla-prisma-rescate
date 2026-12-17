@@ -1,4 +1,4 @@
--- Isla Prisma v0.2: HUD del jugador (LocalScript en StarterGui).
+-- Isla Prisma v0.3: HUD del jugador (LocalScript en StarterGui).
 -- Solo muestra datos: monedas y entregas de leaderstats, y atributos que
 -- pone el servidor (carga, capacidad, costos, objetivo). No decide nada.
 
@@ -41,6 +41,11 @@ local carga = etiqueta("Carga", UDim2.new(0, 12, 0, 72), UDim2.new(0.3, -16, 0, 
 	"Cristales: 0/1", Color3.fromRGB(20, 90, 120))
 local mejoras = etiqueta("Mejoras", UDim2.new(0.62, 0, 0, 12), UDim2.new(0.36, -12, 0, 76),
 	"Velocidad: -", Color3.fromRGB(70, 40, 120))
+local ingreso = etiqueta("Ingreso", UDim2.new(0, 12, 0, 132), UDim2.new(0.3, -16, 0, 44),
+	"Altar: +0/min", Color3.fromRGB(30, 110, 70))
+local evento = etiqueta("Evento", UDim2.new(0.31, 0, 0, 12), UDim2.new(0.29, 0, 0, 52),
+	"", Color3.fromRGB(150, 40, 130))
+evento.Visible = false
 local objetivo = etiqueta("Objetivo", UDim2.new(0.05, 0, 1, -76), UDim2.new(0.9, 0, 0, 58),
 	"Objetivo: recoge un cristal", Color3.fromRGB(20, 20, 40))
 
@@ -60,12 +65,16 @@ local function actualizar()
 	local textoVel = costoVel > 0 and ("Velocidad: " .. costoVel) or "Velocidad: MAX"
 	local textoMoc = costoMoc > 0 and ("Mochila: " .. costoMoc) or "Mochila: MAX"
 	mejoras.Text = textoVel .. "  |  " .. textoMoc
+	ingreso.Text = "Altar: +" .. (jugador:GetAttribute("IngresoPasivo") or 0) .. "/min"
+	local textoEvento = jugador:GetAttribute("Evento") or ""
+	evento.Text = textoEvento
+	evento.Visible = textoEvento ~= ""
 	objetivo.Text = jugador:GetAttribute("Objetivo") or "Objetivo: recoge un cristal"
 end
 
 stats.Monedas.Changed:Connect(actualizar)
 for _, atributo in ipairs({ "CargaCantidad", "CargaValor", "Capacidad",
-	"CostoVelocidad", "CostoMochila", "Objetivo" }) do
+	"CostoVelocidad", "CostoMochila", "Objetivo", "IngresoPasivo", "Evento" }) do
 	jugador:GetAttributeChangedSignal(atributo):Connect(actualizar)
 end
 actualizar()

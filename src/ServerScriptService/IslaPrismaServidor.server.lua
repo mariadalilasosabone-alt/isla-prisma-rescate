@@ -1,4 +1,4 @@
--- Isla Prisma: Rescate de Cristales v0.2 (detalle sobre el prototipo)
+-- Isla Prisma: Rescate de Cristales v0.3 (Cueva, Cielo, ingreso pasivo y evento)
 -- Pon este codigo en un Script dentro de ServerScriptService y pulsa Play.
 -- Si el mapa ya existe (archivo .rbxlx), no lo duplica: solo activa el juego.
 -- Mecanica: recoge cristales (mochila 1->2->3), cargalos (pesan), entregalos
@@ -19,7 +19,7 @@ local PARTES = {
 	{ carpeta = "Altar", nombre = "ZonaAltar", clase = "Part", tamano = {10, 1, 10}, posicion = {0, 3.5, -10}, color = {72, 219, 251}, material = "Neon", colision = false, forma = nil },
 	{ carpeta = "Altar", nombre = "CristalAltar", clase = "Part", tamano = {4, 4, 4}, posicion = {0, 7, -10}, color = {72, 219, 251}, material = "Neon", colision = false, forma = "Ball" },
 	{ carpeta = "Tienda", nombre = "PadVelocidad", clase = "Part", tamano = {8, 1, 8}, posicion = {12, 1.5, 9}, color = {255, 159, 67}, material = "Neon", colision = true, forma = nil },
-	{ carpeta = "", nombre = "Oceano", clase = "Part", tamano = {300, 2, 130}, posicion = {95, -6, 0}, color = {41, 128, 185}, material = "SmoothPlastic", colision = false, forma = nil },
+	{ carpeta = "", nombre = "Oceano", clase = "Part", tamano = {430, 2, 130}, posicion = {150, -6, 0}, color = {41, 128, 185}, material = "SmoothPlastic", colision = false, forma = nil },
 	{ carpeta = "Plataformas", nombre = "Puente1", clase = "Part", tamano = {30, 2, 10}, posicion = {33, 0, 0}, color = {190, 150, 100}, material = "Wood", colision = true, forma = nil },
 	{ carpeta = "Plataformas", nombre = "Playa", clase = "Part", tamano = {30, 2, 30}, posicion = {63, 0, 0}, color = {245, 222, 160}, material = "SmoothPlastic", colision = true, forma = nil },
 	{ carpeta = "Plataformas", nombre = "Puente2", clase = "Part", tamano = {30, 2, 10}, posicion = {93, 1, 0}, color = {190, 150, 100}, material = "Wood", colision = true, forma = nil },
@@ -99,10 +99,48 @@ local PARTES = {
 	{ carpeta = "Decoracion", nombre = "AntorchaLlamaPuente5", clase = "Part", tamano = {1.6, 1.6, 1.6}, posicion = {148, 9.6, -4.2}, color = {255, 170, 60}, material = "Neon", colision = false, forma = "Ball" },
 	{ carpeta = "Decoracion", nombre = "AntorchaPostePuente6", clase = "Part", tamano = {1, 5, 1}, posicion = {166, 6.5, -4.2}, color = {90, 60, 40}, material = "Wood", colision = true, forma = nil },
 	{ carpeta = "Decoracion", nombre = "AntorchaLlamaPuente6", clase = "Part", tamano = {1.6, 1.6, 1.6}, posicion = {166, 9.6, -4.2}, color = {255, 170, 60}, material = "Neon", colision = false, forma = "Ball" },
+	{ carpeta = "Plataformas", nombre = "Puente4", clase = "Part", tamano = {30, 2, 10}, posicion = {221, 5, 0}, color = {105, 100, 120}, material = "SmoothPlastic", colision = true, forma = nil },
+	{ carpeta = "Plataformas", nombre = "Cueva", clase = "Part", tamano = {34, 2, 34}, posicion = {253, 6, 0}, color = {74, 66, 96}, material = "SmoothPlastic", colision = true, forma = nil },
+	{ carpeta = "Plataformas", nombre = "Puente5", clase = "Part", tamano = {30, 2, 10}, posicion = {285, 7, 0}, color = {210, 220, 240}, material = "SmoothPlastic", colision = true, forma = nil },
+	{ carpeta = "Plataformas", nombre = "Cielo", clase = "Part", tamano = {34, 2, 34}, posicion = {317, 8, 0}, color = {235, 242, 255}, material = "SmoothPlastic", colision = true, forma = nil },
+	{ carpeta = "Cristales", nombre = "CristalCueva1", clase = "Part", tamano = {3.2, 3.2, 3.2}, posicion = {244, 9, -9}, color = {170, 90, 255}, material = "Neon", colision = false, forma = "Ball" },
+	{ carpeta = "Cristales", nombre = "CristalCueva2", clase = "Part", tamano = {3.2, 3.2, 3.2}, posicion = {253, 9, 0}, color = {170, 90, 255}, material = "Neon", colision = false, forma = "Ball" },
+	{ carpeta = "Cristales", nombre = "CristalCueva3", clase = "Part", tamano = {3.2, 3.2, 3.2}, posicion = {262, 9, 9}, color = {170, 90, 255}, material = "Neon", colision = false, forma = "Ball" },
+	{ carpeta = "Cristales", nombre = "CristalCielo1", clase = "Part", tamano = {3.4, 3.4, 3.4}, posicion = {308, 11, -9}, color = {255, 120, 200}, material = "Neon", colision = false, forma = "Ball" },
+	{ carpeta = "Cristales", nombre = "CristalCielo2", clase = "Part", tamano = {3.4, 3.4, 3.4}, posicion = {317, 11, 0}, color = {255, 120, 200}, material = "Neon", colision = false, forma = "Ball" },
+	{ carpeta = "Cristales", nombre = "CristalCielo3", clase = "Part", tamano = {3.4, 3.4, 3.4}, posicion = {326, 11, 9}, color = {255, 120, 200}, material = "Neon", colision = false, forma = "Ball" },
+	{ carpeta = "Centinelas", nombre = "CentinelaCueva", clase = "Part", tamano = {4, 7, 4}, posicion = {253, 10.5, 0}, color = {140, 60, 220}, material = "Neon", colision = false, forma = nil },
+	{ carpeta = "Centinelas", nombre = "CentinelaCielo", clase = "Part", tamano = {4, 7, 4}, posicion = {317, 12.5, 0}, color = {255, 60, 170}, material = "Neon", colision = false, forma = nil },
+	{ carpeta = "Decoracion", nombre = "RocaCueva1", clase = "Part", tamano = {5, 5, 5}, posicion = {240, 9.5, 12}, color = {80, 74, 96}, material = "SmoothPlastic", colision = true, forma = "Ball" },
+	{ carpeta = "Decoracion", nombre = "RocaCueva2", clase = "Part", tamano = {5, 5, 5}, posicion = {266, 9.5, -12}, color = {80, 74, 96}, material = "SmoothPlastic", colision = true, forma = "Ball" },
+	{ carpeta = "Decoracion", nombre = "RocaCueva3", clase = "Part", tamano = {4, 4, 4}, posicion = {266, 9, 12}, color = {92, 86, 110}, material = "SmoothPlastic", colision = true, forma = "Ball" },
+	{ carpeta = "Decoracion", nombre = "CristalDecorCueva1", clase = "Part", tamano = {2.2, 3.4, 2.2}, posicion = {242, 8.6, -6}, color = {170, 90, 255}, material = "Neon", colision = false, forma = "Ball" },
+	{ carpeta = "Decoracion", nombre = "CristalDecorCueva2", clase = "Part", tamano = {2.2, 3.4, 2.2}, posicion = {264, 8.6, 6}, color = {170, 90, 255}, material = "Neon", colision = false, forma = "Ball" },
+	{ carpeta = "Decoracion", nombre = "AntorchaPosteCueva1", clase = "Part", tamano = {1, 5, 1}, posicion = {240, 9.5, -4}, color = {90, 60, 40}, material = "Wood", colision = true, forma = nil },
+	{ carpeta = "Decoracion", nombre = "AntorchaLlamaCueva1", clase = "Part", tamano = {1.6, 1.6, 1.6}, posicion = {240, 12.6, -4}, color = {255, 170, 60}, material = "Neon", colision = false, forma = "Ball" },
+	{ carpeta = "Decoracion", nombre = "AntorchaPosteCueva2", clase = "Part", tamano = {1, 5, 1}, posicion = {266, 9.5, 4}, color = {90, 60, 40}, material = "Wood", colision = true, forma = nil },
+	{ carpeta = "Decoracion", nombre = "AntorchaLlamaCueva2", clase = "Part", tamano = {1.6, 1.6, 1.6}, posicion = {266, 12.6, 4}, color = {255, 170, 60}, material = "Neon", colision = false, forma = "Ball" },
+	{ carpeta = "Decoracion", nombre = "Nube1", clase = "Part", tamano = {9, 3.4, 7}, posicion = {304, 10.4, 12}, color = {255, 255, 255}, material = "SmoothPlastic", colision = false, forma = "Ball" },
+	{ carpeta = "Decoracion", nombre = "Nube2", clase = "Part", tamano = {9, 3.4, 7}, posicion = {330, 10.4, -12}, color = {255, 255, 255}, material = "SmoothPlastic", colision = false, forma = "Ball" },
+	{ carpeta = "Decoracion", nombre = "Nube3", clase = "Part", tamano = {9, 3.4, 7}, posicion = {330, 10.4, 12}, color = {255, 255, 255}, material = "SmoothPlastic", colision = false, forma = "Ball" },
+	{ carpeta = "Decoracion", nombre = "CristalDecorCielo1", clase = "Part", tamano = {2.2, 3.4, 2.2}, posicion = {306, 10.6, -6}, color = {255, 120, 200}, material = "Neon", colision = false, forma = "Ball" },
+	{ carpeta = "Decoracion", nombre = "CristalDecorCielo2", clase = "Part", tamano = {2.2, 3.4, 2.2}, posicion = {328, 10.6, 6}, color = {255, 120, 200}, material = "Neon", colision = false, forma = "Ball" },
+	{ carpeta = "Decoracion", nombre = "AntorchaPosteCielo1", clase = "Part", tamano = {1, 5, 1}, posicion = {304, 11.5, -4}, color = {90, 60, 40}, material = "Wood", colision = true, forma = nil },
+	{ carpeta = "Decoracion", nombre = "AntorchaLlamaCielo1", clase = "Part", tamano = {1.6, 1.6, 1.6}, posicion = {304, 14.6, -4}, color = {255, 170, 60}, material = "Neon", colision = false, forma = "Ball" },
+	{ carpeta = "Decoracion", nombre = "AntorchaPosteCielo2", clase = "Part", tamano = {1, 5, 1}, posicion = {330, 11.5, 4}, color = {90, 60, 40}, material = "Wood", colision = true, forma = nil },
+	{ carpeta = "Decoracion", nombre = "AntorchaLlamaCielo2", clase = "Part", tamano = {1.6, 1.6, 1.6}, posicion = {330, 14.6, 4}, color = {255, 170, 60}, material = "Neon", colision = false, forma = "Ball" },
+	{ carpeta = "Decoracion", nombre = "AntorchaPostePuente7", clase = "Part", tamano = {1, 5, 1}, posicion = {214, 8.5, -4.2}, color = {90, 60, 40}, material = "Wood", colision = true, forma = nil },
+	{ carpeta = "Decoracion", nombre = "AntorchaLlamaPuente7", clase = "Part", tamano = {1.6, 1.6, 1.6}, posicion = {214, 11.6, -4.2}, color = {255, 170, 60}, material = "Neon", colision = false, forma = "Ball" },
+	{ carpeta = "Decoracion", nombre = "AntorchaPostePuente8", clase = "Part", tamano = {1, 5, 1}, posicion = {230, 8.5, -4.2}, color = {90, 60, 40}, material = "Wood", colision = true, forma = nil },
+	{ carpeta = "Decoracion", nombre = "AntorchaLlamaPuente8", clase = "Part", tamano = {1.6, 1.6, 1.6}, posicion = {230, 11.6, -4.2}, color = {255, 170, 60}, material = "Neon", colision = false, forma = "Ball" },
+	{ carpeta = "Decoracion", nombre = "AntorchaPostePuente9", clase = "Part", tamano = {1, 5, 1}, posicion = {278, 10.5, -4.2}, color = {90, 60, 40}, material = "Wood", colision = true, forma = nil },
+	{ carpeta = "Decoracion", nombre = "AntorchaLlamaPuente9", clase = "Part", tamano = {1.6, 1.6, 1.6}, posicion = {278, 13.6, -4.2}, color = {255, 170, 60}, material = "Neon", colision = false, forma = "Ball" },
+	{ carpeta = "Decoracion", nombre = "AntorchaPostePuente10", clase = "Part", tamano = {1, 5, 1}, posicion = {294, 10.5, -4.2}, color = {90, 60, 40}, material = "Wood", colision = true, forma = nil },
+	{ carpeta = "Decoracion", nombre = "AntorchaLlamaPuente10", clase = "Part", tamano = {1.6, 1.6, 1.6}, posicion = {294, 13.6, -4.2}, color = {255, 170, 60}, material = "Neon", colision = false, forma = "Ball" },
 }
 
 local HUD_FUENTE = [==[
--- Isla Prisma v0.2: HUD del jugador (LocalScript en StarterGui).
+-- Isla Prisma v0.3: HUD del jugador (LocalScript en StarterGui).
 -- Solo muestra datos: monedas y entregas de leaderstats, y atributos que
 -- pone el servidor (carga, capacidad, costos, objetivo). No decide nada.
 
@@ -145,6 +183,11 @@ local carga = etiqueta("Carga", UDim2.new(0, 12, 0, 72), UDim2.new(0.3, -16, 0, 
 	"Cristales: 0/1", Color3.fromRGB(20, 90, 120))
 local mejoras = etiqueta("Mejoras", UDim2.new(0.62, 0, 0, 12), UDim2.new(0.36, -12, 0, 76),
 	"Velocidad: -", Color3.fromRGB(70, 40, 120))
+local ingreso = etiqueta("Ingreso", UDim2.new(0, 12, 0, 132), UDim2.new(0.3, -16, 0, 44),
+	"Altar: +0/min", Color3.fromRGB(30, 110, 70))
+local evento = etiqueta("Evento", UDim2.new(0.31, 0, 0, 12), UDim2.new(0.29, 0, 0, 52),
+	"", Color3.fromRGB(150, 40, 130))
+evento.Visible = false
 local objetivo = etiqueta("Objetivo", UDim2.new(0.05, 0, 1, -76), UDim2.new(0.9, 0, 0, 58),
 	"Objetivo: recoge un cristal", Color3.fromRGB(20, 20, 40))
 
@@ -164,12 +207,16 @@ local function actualizar()
 	local textoVel = costoVel > 0 and ("Velocidad: " .. costoVel) or "Velocidad: MAX"
 	local textoMoc = costoMoc > 0 and ("Mochila: " .. costoMoc) or "Mochila: MAX"
 	mejoras.Text = textoVel .. "  |  " .. textoMoc
+	ingreso.Text = "Altar: +" .. (jugador:GetAttribute("IngresoPasivo") or 0) .. "/min"
+	local textoEvento = jugador:GetAttribute("Evento") or ""
+	evento.Text = textoEvento
+	evento.Visible = textoEvento ~= ""
 	objetivo.Text = jugador:GetAttribute("Objetivo") or "Objetivo: recoge un cristal"
 end
 
 stats.Monedas.Changed:Connect(actualizar)
 for _, atributo in ipairs({ "CargaCantidad", "CargaValor", "Capacidad",
-	"CostoVelocidad", "CostoMochila", "Objetivo" }) do
+	"CostoVelocidad", "CostoMochila", "Objetivo", "IngresoPasivo", "Evento" }) do
 	jugador:GetAttributeChangedSignal(atributo):Connect(actualizar)
 end
 actualizar()
@@ -180,10 +227,14 @@ local ZONAS = {
 	Playa = { valor = 10, peso = 1 },
 	Bosque = { valor = 30, peso = 2 },
 	Volcan = { valor = 80, peso = 3 },
+	Cueva = { valor = 150, peso = 3 },
+	Cielo = { valor = 300, peso = 4 },
 }
 local CENTINELAS = {
 	CentinelaBosque = { zona = "Bosque", velocidad = 11.5, radio = 36 },
 	CentinelaVolcan = { zona = "Volcan", velocidad = 12, radio = 36 },
+	CentinelaCueva = { zona = "Cueva", velocidad = 12, radio = 36 },
+	CentinelaCielo = { zona = "Cielo", velocidad = 12.5, radio = 36 },
 }
 local VELOCIDAD_BASE = 16
 local COSTO_BASE = 50
@@ -192,6 +243,12 @@ local COSTOS_MOCHILA = { [2] = 250, [3] = 600 }
 local CAPACIDAD_MAXIMA = 3
 local PROBABILIDAD_RARO = 0.12
 local MULTIPLICADOR_RARO = 5
+local INGRESO_POR_ENTREGAS = 5 -- 1 moneda/min por cada 5 entregas
+local INGRESO_TOPE = 30 -- maximo de monedas por minuto
+local EVENTO_ESPERA = 300 -- segundos entre lluvias de cristales
+local EVENTO_DURACION = 45 -- segundos de entregas x2
+local multiplicadorEvento = 1
+local textoEvento = ""
 
 local function carpeta(padre, nombre)
 	local f = padre:FindFirstChild(nombre)
@@ -268,6 +325,8 @@ letrero(raiz:WaitForChild("Tienda"):WaitForChild("PadMochila"), "MOCHILA +1 (des
 letrero(raiz:WaitForChild("Plataformas"):WaitForChild("Playa"), "PLAYA: cristal = 10")
 letrero(raiz:WaitForChild("Plataformas"):WaitForChild("Bosque"), "BOSQUE: 30 - CUIDADO, CENTINELA")
 letrero(raiz:WaitForChild("Plataformas"):WaitForChild("Volcan"), "VOLCAN: 80 - PELIGRO, LAVA")
+letrero(raiz:WaitForChild("Plataformas"):WaitForChild("Cueva"), "CUEVA: 150 - CENTINELA VIOLETA")
+letrero(raiz:WaitForChild("Plataformas"):WaitForChild("Cielo"), "CIELO: 300 - SOLO PARA RAPIDOS")
 letrero(raiz:WaitForChild("Plataformas"):WaitForChild("Spawn"),
 	"TUTORIAL: cruza el puente, recoge un cristal y traelo al altar", 7)
 
@@ -355,6 +414,13 @@ local function valorTotal(datos)
 	return valor
 end
 
+local function ingresoPorMinuto(jugador)
+	local stats = jugador:FindFirstChild("leaderstats")
+	if not stats then return 0 end
+	return math.min(INGRESO_TOPE,
+		math.floor(stats.Entregas.Value / INGRESO_POR_ENTREGAS))
+end
+
 local function actualizarHud(jugador)
 	local datos = datosJugador[jugador]
 	if not datos then return end
@@ -364,6 +430,8 @@ local function actualizarHud(jugador)
 	jugador:SetAttribute("CostoVelocidad", costoVelocidad(datos))
 	jugador:SetAttribute("CostoMochila", costoMochila(datos))
 	jugador:SetAttribute("Objetivo", datos.objetivo)
+	jugador:SetAttribute("IngresoPasivo", ingresoPorMinuto(jugador))
+	jugador:SetAttribute("Evento", textoEvento)
 end
 
 local function aplicarVelocidad(jugador)
@@ -435,6 +503,7 @@ local function guardarJugador(jugador)
 		entregas = stats.Entregas.Value,
 		nivelVelocidad = datos.nivelVelocidad,
 		capacidad = datos.capacidad,
+		ingresoTotal = datos.ingresoTotal,
 	}
 	conReintentos(function()
 		almacen:SetAsync("jugador_" .. jugador.UserId, registro)
@@ -445,6 +514,7 @@ local function prepararJugador(jugador)
 	if datosJugador[jugador] then return end
 	local datos = {
 		nivelVelocidad = 0, capacidad = 1, carga = {}, ultimoPad = 0,
+		ingresoTotal = 0,
 		cargado = false,
 		objetivo = "Objetivo: cruza el puente y recoge un cristal de la Playa",
 	}
@@ -466,9 +536,10 @@ local function prepararJugador(jugador)
 			stats.Entregas.Value = math.max(0, tonumber(registro.entregas) or 0)
 			datos.nivelVelocidad = math.clamp(tonumber(registro.nivelVelocidad) or 0, 0, NIVEL_MAXIMO)
 			datos.capacidad = math.clamp(tonumber(registro.capacidad) or 1, 1, CAPACIDAD_MAXIMA)
+			datos.ingresoTotal = math.max(0, tonumber(registro.ingresoTotal) or 0)
 			stats.Velocidad.Value = datos.nivelVelocidad
 			if datos.nivelVelocidad > 0 or stats.Entregas.Value > 0 then
-				datos.objetivo = "Objetivo: sigue rescatando cristales, prueba el Bosque y el Volcan"
+				datos.objetivo = "Objetivo: sigue rescatando cristales, prueba la Cueva y el Cielo"
 			end
 		end
 		datos.cargado = ok
@@ -571,7 +642,7 @@ raiz:WaitForChild("Altar"):WaitForChild("ZonaAltar").Touched:Connect(function(hi
 	ultimoAltar[jugador] = ahora
 	local datos = datosJugador[jugador]
 	if not datos or #datos.carga == 0 then return end
-	local valor = valorTotal(datos)
+	local valor = valorTotal(datos) * multiplicadorEvento
 	local cantidad = #datos.carga
 	quitarCarga(jugador)
 	local stats = jugador:FindFirstChild("leaderstats")
@@ -628,6 +699,7 @@ conectarPad("PadMochila", function(jugador, datos)
 	end
 	stats.Monedas.Value -= costo
 	datos.capacidad += 1
+	datos.objetivo = "Objetivo: cruza el Volcan hasta la Cueva (150) y el Cielo (300)"
 	print(jugador.Name .. " compro mochila capacidad " .. datos.capacidad)
 end)
 
@@ -711,4 +783,41 @@ task.spawn(function()
 	end
 end)
 
-print("Isla Prisma v0.2 listo: recoge cristales y entregalos en el altar")
+task.spawn(function()
+	while true do
+		task.wait(60)
+		for jugador, datos in pairs(datosJugador) do
+			local pago = ingresoPorMinuto(jugador)
+			local stats = jugador:FindFirstChild("leaderstats")
+			if pago > 0 and stats then
+				stats.Monedas.Value += pago
+				datos.ingresoTotal += pago
+				actualizarHud(jugador)
+			end
+		end
+	end
+end)
+
+local function anunciarEvento(texto)
+	textoEvento = texto
+	for jugador in pairs(datosJugador) do
+		jugador:SetAttribute("Evento", texto)
+	end
+end
+
+task.spawn(function()
+	task.wait(90) -- primera lluvia pronto, para poder probarla
+	while true do
+		multiplicadorEvento = 2
+		for restante = EVENTO_DURACION, 1, -1 do
+			anunciarEvento("LLUVIA DE CRISTALES: entregas x2 (" .. restante .. "s)")
+			task.wait(1)
+		end
+		multiplicadorEvento = 1
+		anunciarEvento("")
+		print("Isla Prisma: termino la lluvia de cristales")
+		task.wait(EVENTO_ESPERA)
+	end
+end)
+
+print("Isla Prisma v0.3 listo: recoge cristales y entregalos en el altar")
