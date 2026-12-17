@@ -187,3 +187,38 @@ Si algo falla, anotar aquí el error exacto de la consola y en qué paso pasó.
    cofres, trampolines, tobogán y misión diaria reclamada.
 4. Jugabilidad anterior intacta: cristales, centinelas, pads, evento,
    ingreso pasivo y guardado saliendo/entando publicado.
+
+## v0.7 — Leccion de Santiago: «mira haci debes hacerlo» (xd.rbxl)
+
+Inspeccionado con Lune en solo lectura: Terrain voxel con Decoration,
+materiales Wood/Grass dominantes en paleta apagada, paredes de tablones
+segmentados con vigas, follaje de muchas piezas pequenas, muebles
+(mesas/sillas/camas/chimenea), antorchas con Fire, cercas, carteles,
+Atmosphere/Bloom/SunRays/DepthOfField y solo 16 luces. Licencia no clara:
+se replican tecnicas y nivel de acabado con modelos propios; no se copio
+ningun asset, modelo ni script.
+
+Limitacion: el Terrain voxel no se genera de forma fiable en un .rbxlx por
+codigo; el relieve se simula con capas organicas de partes/wedges,
+materiales, luz, niebla y detalle denso.
+
+### Lobby primero (pedido de Santiago)
+- `Isla-Prisma-Lobby.rbxlx`: Templo del Alba jugable con spawn, plaza de
+  piedra, templo con Cristal Madre, 4 cabanas/tiendas con interior
+  amueblado, puestos de mercado, follaje denso, cercas, antorchas con
+  fuego, zona de construccion, carteles de tutorial y 5 cofres de
+  herramientas (linterna, bobina, capa, teletransporte, luciernagas).
+- Probado aqui: 2393 items, referents unicos, 2338 partes, 28 luces,
+  14 fuegos, XML valido, script de herramientas compila.
+- Falta prueba en Studio: Play, F9, rendimiento y veredicto visual.
+
+### Mundo completo v0.7
+- Base v0.6 auditada: 11579 items, 11101 partes, extension ~4956x4856,
+  StreamingEnabled, 10 scripts compilan, sin loadstring ni require
+  externos; HttpService solo se obtiene en Perfiles (GetAsync es de
+  DataStore) y AudioIds en cero.
+- Capa propia DetalleV07: relieve, follaje, cabanas/refugios, carteles y
+  22 cofres en las 11 zonas; faro y muelle en la Playa; templo extra con
+  tutorial y zona de construccion. Total 13966 items, 13550 partes,
+  234 luces. Version interna subida a 7.
+- Falta prueba en Studio completa antes de unir a main o publicar.

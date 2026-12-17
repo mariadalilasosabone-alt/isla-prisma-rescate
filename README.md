@@ -1,4 +1,4 @@
-# Isla Prisma: Rescate de Cristales v0.4
+# Isla Prisma: Rescate de Cristales v0.7 (lobby primero)
 
 Idea aprobada por Santiago («elije tu el mejor» y «haz lo que tienes que
 hacer»). Santiago abrió la v0.3 en Studio y dijo «esta horrible»: bloques
@@ -11,7 +11,7 @@ Ver `PLAN.md` e `docs/investigacion.md`.
 ## Cómo probarlo
 
 1. En Roblox Studio: **Archivo > Abrir desde archivo** y elige
-   `Isla-Prisma-v0.4.rbxlx` (en Descargas o donde lo guardes).
+   `Isla-Prisma-Lobby.rbxlx` para ver el lobby, o `Isla-Prisma-v0.7.rbxlx` para el mundo completo (en Descargas o donde lo guardes).
 2. Pulsa **Play**. Apareces en la isla base.
 3. Cruza el puente a la **Playa**, toca un cristal para cargarlo y llévalo al
    **altar** (letrero "ENTREGA CRISTALES") para ganar monedas.
@@ -80,3 +80,17 @@ guardado). GitHub público: `main` = prototipo, `sistema-detalle-v02` = v0.2,
   v0.2 sin ese campo cargan con 0.
 - GitHub Actions revisa sintaxis Luau y generadores en cada push; issues
   #1-#6 registran prueba en Studio, balance y sistemas nuevos.
+
+## Notas de version v0.7
+
+- Santiago mostro `xd.rbxl` («mira haci debes hacerlo»): se replican sus
+  tecnicas (relieve, follaje denso de piezas pequenas, cabanas de tablones
+  con muebles, antorchas con fuego, carteles, iluminacion con atmosfera)
+  con modelos propios, sin copiar assets ni scripts.
+- Lobby primero: `Isla-Prisma-Lobby.rbxlx` jugable con spawn, plaza,
+  templo, tiendas, cabanas amuebladas, puestos, zona de construccion y
+  5 cofres de herramientas.
+- Mundo completo v0.7 sobre la base v0.6 (10 islas, ~4956x4856 studs):
+  capa de detalle propia en las 11 zonas y 22 cofres de herramientas
+  validados por el servidor. Rama `sistema-v07`, sin unir a main hasta la
+  prueba en Studio.
