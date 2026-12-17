@@ -40,3 +40,54 @@
 8. Dos jugadores (Team Test): cada uno con sus monedas y su cristal.
 
 Si algo falla, anotar aquí el error exacto de la consola y en qué paso pasó.
+
+## v0.2 detallada (2026-12-17, rama sistema-detalle-v02)
+
+### Probado aquí (sin Studio)
+
+- ✅ XML válido: 100 items, 100 referents únicos (85 Part, 1 SpawnLocation,
+  StarterGui con LocalScript HUD, ServerScriptService con Script).
+- ✅ Script servidor del `.rbxlx` idéntico a `Isla-Prisma-v0.2.lua` y a
+  `src/ServerScriptService/IslaPrismaServidor.server.lua`; HUD del `.rbxlx`
+  idéntico a `src/StarterGui/HudCliente.client.lua` y embebido en el servidor
+  para el respaldo de pegar en lugar vacío.
+- ✅ Luau compila servidor y HUD con luau-compile oficial (descargado de nuevo
+  a /tmp/luau-test; la copia anterior ya no estaba).
+- ✅ Mapa: 86 partes propias, 9 cristales jugables, 14 antorchas con luz en
+  tiempo de ejecución, decoración por zona, pad de mochila, iluminación en XML
+  y reforzada por el servidor.
+- ✅ Lógica: mochila valida capacidad/costo en servidor, peso y valor se suman,
+  centinela persigue si llevas cristal de su zona, raro x5 solo lo decide el
+  servidor al reaparecer, debounce en pads/altar, bucles con task.wait.
+- ✅ DataStore: pcall con 3 reintentos, no guarda si la carga falló (no pisa
+  datos), lugar sin publicar (PlaceId 0) avisa y sigue sin guardado.
+
+### Encontrado y corregido en v0.2
+
+- El cristal raro cambiaba el tamaño y al volver a normal quedaba fijo en 2.8
+  para todas las zonas; ahora cada cristal recupera su tamaño original.
+- El HUD usaba anchos fijos en píxeles (objetivo de 520) que desbordaban en
+  móvil; ahora usa anchos por escala.
+
+### Balance a vigilar en la prueba real
+
+- Mochila llena de Volcán (peso 9) deja la velocidad en el mínimo 6 y el
+  centinela (12) atrapa fácil: es el riesgo de la recompensa, pero si frustra
+  se baja el peso o se sube el mínimo.
+- Mochila nivel 2 cuesta 250 (≈9 entregas de Bosque) y nivel 3 cuesta 600.
+
+### Solo puede probar Santiago en Studio (v0.2)
+
+1. Abrir `Isla-Prisma-v0.2.rbxlx`, Play, y consola F9 sin errores rojos
+   (un aviso de guardado desactivado sin publicar es normal).
+2. HUD visible: monedas, cristales 0/1, costos y objetivo; objetivo avanza
+   recoger → entregar → comprar velocidad.
+3. Recoger/entregar en Playa, Bosque y Volcán; centinela persigue y quita la
+   carga; lava mata; caer al océano devuelve a la base.
+4. Comprar velocidad (50) y, con 250, mochila: cargar 2 cristales a la vez,
+   entregar ambos juntos y notar más peso.
+5. Esperar un cristal raro dorado x5 (12% al reaparecer) y entregarlo.
+6. Guardado: publicar el lugar en privado, activar acceso API en Studio,
+   salir y entrar: monedas/entregas/velocidad/mochila se mantienen.
+7. Móvil: HUD legible sin tapar controles y rendimiento fluido.
+8. Dos jugadores (Team Test): datos, carga y HUD separados por jugador.

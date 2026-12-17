@@ -4,8 +4,9 @@
 > Muse eligió **Isla Prisma: Rescate de Cristales**: es el patrón más fuerte de la
 > investigación (bucle cargar→entregar→mejorar de los juegos de simulación que
 > dominan), el prototipo ya existe y es viable de construir y balancear sin equipo.
-> Siguiente: capas de detalle v0.2 en rama, repo GitHub privado y prueba en Studio
-> por Santiago antes de unir a `main` o publicar.
+> v0.2 detallada construida en rama `sistema-detalle-v02` (git local; GitHub
+> privado pendiente de sesión). Siguiente: prueba en Studio por Santiago antes
+> de unir a `main` o publicar.
 
 ## 1. Objetivo en una frase
 
@@ -23,7 +24,9 @@ UI ni scripts de Steal An Egg, Snipe For Animals, Anime Pixel Legends ni ningún
 ## 3. Sistemas
 
 - **Mapa:** isla base con spawn, altar y tienda; puentes a Playa, Bosque y Volcán.
-  Todo con partes propias generadas por código (`tools/generar_prototipo.py`).
+  v0.2: decoración propia por código (árboles, palmeras, rocas, arbustos,
+  cristales decorativos, 14 antorchas con luz), iluminación cuidada y letreros
+  de zona/precios. Generadores: `tools/generar_prototipo.py` y `tools/generar_v02.py`.
   Futuro: 2 zonas más (Cueva, Cielo) solo si el prototipo divierte.
 - **Personajes:** avatar normal del jugador; centinelas como partes con luz propia
   (sin assets de terceros). Futuro: centinelas con modelo propio simple.
@@ -32,25 +35,30 @@ UI ni scripts de Steal An Egg, Snipe For Animals, Anime Pixel Legends ni ningún
   y le quita el cristal si lo atrapa, lava que mata, rescate si caes al vacío.
   El servidor valida valores, costos, distancias y tiempos (debounce).
 - **Economía:** monedas por entrega (10/30/80), velocidad nivel 1-10 con costo
-  50×(nivel+1). Futuro: mochila, ingreso pasivo del altar, cosméticos. Sin Robux
+  50×(nivel+1). v0.2: mochila capacidad 1→2 (250) →3 (600) y cristales raros
+  x5 (12% al reaparecer, dorados y marcados). Futuro: ingreso pasivo, cosméticos. Sin Robux
   hasta que el juego esté probado y publicado con reglas claras.
-- **UI:** prototipo solo leaderstats (Monedas, Entregas, Velocidad) y letreros
-  flotantes. Futuro: HUD propio con monedas, cristal cargado y costo de mejora.
+- **UI:** v0.2 HUD propio en StarterGui (`HudCliente`): monedas, cristales
+  cargados/valor, costos de velocidad y mochila, objetivo del tutorial;
+  anchos por escala para móvil. Solo muestra datos del servidor.
 - **Sonidos:** ninguno todavía (sin licencias dudosas). Futuro: sonidos propios o
   con licencia clara registrada en `assets/`.
-- **Guardado:** sin DataStore en el prototipo. Futuro: DataStore con pcall y
-  reintentos, probado saliendo y entrando; en Studio sin publicar puede fallar.
+- **Guardado:** v0.2 DataStore `IslaPrismaV1` con pcall y 3 reintentos: carga al
+  entrar, guarda al salir, al cerrar y cada 120 s. Si falla o el lugar no está
+  publicado, la sesión sigue sin guardado y avisa en consola. Falta probarlo
+  saliendo y entrando en un lugar publicado.
 
 ## 4. Orden de construcción
 
 1. ✅ Investigación y plan (este archivo + `docs/investigacion.md`).
 2. ✅ Prototipo jugable de la mecánica principal (`.rbxlx` + `.lua` en your_files).
-3. ⏳ **Aprobación de Santiago**: idea sí/no o alternativa; nombre definitivo.
-4. ⏳ Prueba del prototipo en Studio por Santiago (abrir, Play, consola, móvil).
-5. Repo GitHub privado `isla-prisma-rescate` (nombre provisional) con esta estructura;
-   `main` siempre funciona; sistema nuevo en rama, se une solo probado en Studio.
-6. Capas de detalle: HUD, tutorial de 30 segundos, mochila, ingreso pasivo,
-   cristales raros, eventos, sonidos con licencia, DataStore seguro.
+3. ✅ **Aprobación de Santiago**: «elije tu el mejor» → Isla Prisma.
+4. ⏳ Prueba en Studio por Santiago (abrir, Play, consola, móvil, 2 jugadores).
+5. Git local listo (`main` = prototipo, rama `sistema-detalle-v02` = v0.2).
+   Repo GitHub privado `isla-prisma-rescate` pendiente de sesión; no se sube
+   nada todavía. Se une a `main` solo probado en Studio.
+6. ✅ Capas v0.2: mapa detallado, HUD, tutorial por objetivo, mochila,
+   cristales raros, DataStore seguro. Futuro: ingreso pasivo, eventos, sonidos.
 7. Publicación privada/de prueba → correcciones → público, con icono propio,
    descripción honesta y notas por versión (v0.1, v0.2...).
 
