@@ -15,7 +15,7 @@
 > como bloques planos de colores. Tiene razón: el detalle v0.2/v0.3 fue
 > insuficiente. La v0.4 (rama `sistema-visual-v04`) es un rediseño visual
 > ultra detallado sin tocar la jugabilidad: islas orgánicas con materiales
-> reales, zonas con identidad, templo- altar, puentes con barandas, iluminación
+> reales, zonas con identidad, templo-altar, puentes con barandas, iluminación
 > cinematográfica, cristales-gema, centinelas con modelo propio y HUD bonito.
 > Sin unir a `main` ni publicar hasta que Santiago pruebe y apruebe.
 
@@ -114,3 +114,23 @@ UI ni scripts de Steal An Egg, Snipe For Animals, Anime Pixel Legends ni ningún
 - **Pérdida de progreso:** DataStore solo en el juego completo, con pcall/reintentos
   y prueba de salir/entrar antes de publicar.
 - **Secretos:** ninguna clave, token o contraseña en el repo ni en estos archivos.
+
+## Visión de mundo supergigante (pedido de Santiago, 2026-12-17)
+
+Santiago quiere ultra detalles, mundo supergigante y muchas actividades.
+Se construye por fases para no romper rendimiento ni entregar sin probar:
+
+- **Fase v0.4 (esta entrega):** eje principal de 6 zonas rediseñado + islas
+  laterales conectadas por puentes (Puerto de Pesca al sur, Isla de la
+  Carrera al norte, Mirador y Tobogán al sur del Bosque, Campo de Tiro al
+  norte del Volcán) y actividades jugables con recompensa validada por el
+  servidor: carrera de anillos con cronómetro, pesca de cristales, tiro al
+  blanco de luz, 8 cofres escondidos, misión diaria, trampolines y tobogán.
+  Meta de rendimiento: menos de 1500 partes y luces moderadas.
+- **Fase v0.5:** segundo eje de zonas (Desierto, Nieve, Pantano, Ciudad
+  flotante) con sus cristales/centinelas, mascotas decorativas propias y
+  tienda de cosméticos con monedas del juego.
+- **Fase v0.6:** minijuegos cooperativos (defender el altar, contrarreloj por
+  equipos), clima dinámico, ciclo día/noche y eventos semanales.
+- **Fase v1.0:** publicación de prueba, métricas y balance con datos reales.
+  Nada se une a `main` ni se publica sin la prueba en Studio de Santiago.
