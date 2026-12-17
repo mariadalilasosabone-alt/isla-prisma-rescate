@@ -306,3 +306,35 @@ Corrección v4 (rama `sistema-lobby-v4`, `tools/generar_lobby_v4.py`):
 - Vista previa sin elipses: tarjetas como rombos y resplandor cálido.
 - Falta prueba de Santiago en Studio: árboles sin círculos a ras de
   suelo, brillo dorado, F9 sin errores rojos y rendimiento PC 8 GB.
+
+## Lobby v5 — «hazlo con mas sombras» + «los arboles parecenn bugeados» (2026-12-17)
+
+Santiago probó la v4 con captura: pidió más sombras y árboles más
+realistas; las tarjetas se veían triángulos planos desordenados, copas
+rotas, un árbol caído raro y suelo en parches tipo tablero. Causas:
+tarjetas enormes (hasta ~11 studs) con pitch/roll caóticos (±1.15),
+copa con pocas piezas grandes, árboles caídos procedurales y color de
+terreno al azar por baldosa.
+
+Corrección v5 (rama `sistema-lobby-v5`, `tools/generar_lobby_v5.py`):
+- Sombras: Future + GlobalShadows, ShadowSoftness 0.22 (definidas),
+  ClockTime 17.65 (sol bajo, sombras largas), Brightness 3.45,
+  EnvironmentDiffuseScale 0.52, Ambient/OutdoorAmbient azulados
+  (sombra fresca), contraste 0.24, niebla desde 430 (no lava sombras
+  cercanas), Atmosphere densidad 0.17/haze 1.35/glare 1.55.
+- CastShadow en 13.536 partes (incluidas tarjetas de hojas); 88
+  parches de oclusión falsa azulados alargados al este bajo copas,
+  cabañas, templo, plaza, puestos, obra y carretas.
+- Árboles: tarjetas ~36% más pequeñas y algo más gruesas, en capas
+  casi horizontales orientadas hacia afuera desde la rama (pitch/roll
+  suaves), copa en cascara densa con volumen y relleno oscuro, puntas
+  de rama con más hojas, agujas de pino más densas, enredadera con
+  orientación coherente. Sin árboles caídos (tocones + arbustos).
+- Suelo: tonos de hierba cercanos y color por ruido suave continuo
+  (sin tablero), baldosas paso 8, material Grass.
+- Evidencia: 15.674 items, referents únicos, 15.596 partes, Ball=0,
+  45 PointLight, XML válido, Luau compila (AguaShader,
+  HerramientasServidor, LobbyAmbiente), 5 cofres y agua intactos.
+  Primer intento 35.426 items; rebalanceado a nivel de la v4.
+- Falta prueba de Santiago en Studio: sombras largas a ras de suelo,
+  árboles sin bug, F9 sin errores rojos, rendimiento PC 8 GB/móvil.
